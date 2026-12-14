@@ -1,34 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlador.PrincipalController">
-   <children>
-      <Label alignment="CENTER" prefHeight="17.0" prefWidth="608.0" text="Club Deportivo Los Robles" />
-      <TextField fx:id="busquedaField" promptText="Buscar por codigo o socio" />
-      <HBox prefHeight="31.0" prefWidth="600.0">
-         <children>
-            <Button fx:id="agregarButton" mnemonicParsing="false" onAction="#abrirFormu" text="Agregar" />
-            <Button fx:id="editarButton" mnemonicParsing="false" text="Editar" />
-            <Button fx:id="eliminarButton" alignment="TOP_LEFT" mnemonicParsing="false" prefHeight="25.0" prefWidth="60.0" text="Eliminar" />
-         </children>
-      </HBox>
-      <TableView fx:id="inscripcionesTable" prefHeight="129.0" prefWidth="600.0">
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controlador.PrincipalController" spacing="12">
+    <padding><Insets top="14" right="14" bottom="14" left="14" /></padding>
+    <Label text="Club Deportivo Los Robles" alignment="CENTER" maxWidth="Infinity">
+        <font><Font size="19" /></font>
+    </Label>
+    <TextField fx:id="busquedaField" promptText="Buscar por código, nombre o RUT" />
+    <HBox spacing="8">
+        <Button text="Agregar" onAction="#abrirFormu" />
+        <Button fx:id="editarButton" text="Editar" onAction="#editar" />
+        <Button fx:id="eliminarButton" text="Eliminar" onAction="#eliminar" />
+    </HBox>
+    <TableView fx:id="inscripcionesTable" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN" />
+        </columnResizePolicy>
+        <placeholder><Label text="Sin inscripciones para mostrar" /></placeholder>
         <columns>
-          <TableColumn fx:id="codColum" prefWidth="95.0" text="Codigo" />
-          <TableColumn fx:id="disColum" prefWidth="106.0" text="Disciplina" />
-            <TableColumn fx:id="socioColum" prefWidth="110.0" text="Socio" />
-            <TableColumn fx:id="estadoColum" prefWidth="114.0" text="Estado" />
-            <TableColumn fx:id="cuotaColum" prefWidth="173.0" text="Cuota Mensual" />
+            <TableColumn fx:id="codColum" prefWidth="125" text="Código" />
+            <TableColumn fx:id="disColum" prefWidth="105" text="Disciplina" />
+            <TableColumn fx:id="socioColum" prefWidth="205" text="Socio" />
+            <TableColumn fx:id="estadoColum" prefWidth="105" text="Estado" />
+            <TableColumn fx:id="cuotaColum" prefWidth="125" text="Cuota mensual" />
         </columns>
-      </TableView>
-      <Label fx:id="totalInscripcionesLabel" text="Total de inscripciones: 0" />
-      <Label fx:id="sumaCuotasLabel" text="Suma de cuotas mensuales: $0" />
-   </children>
+    </TableView>
+    <VBox spacing="4">
+        <Label fx:id="totalInscripcionesLabel" text="Total de inscripciones: 0" />
+        <Label fx:id="sumaCuotasLabel" text="Suma de cuotas mensuales: $0" />
+    </VBox>
 </VBox>

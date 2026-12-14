@@ -1,2 +1,10 @@
 controlador\PrincipalController.class
+modelo\InscripcionNatacion.class
+dao\ConexionBD.class
+dao\MySqlInscripcionDAO.class
+dao\InscripcionDAO.class
+repository\InscripcionRepository.class
+modelo\InscripcionFutbol.class
+modelo\Competitivo.class
+modelo\InscripcionTenis.class
 controlador\FormularioInscripcionController.class
